@@ -3,12 +3,21 @@
   "name": "SnipSnapp — Markdown Clipper for AI",
   "version": "1.0.0",
   "description": "Clip any webpage or element as clean Markdown, with live token counting for AI workflows.",
+  "icons": {
+    "16": "public/icon-16.png",
+    "48": "public/icon-48.png",
+    "128": "public/icon-128.png"
+  },
   "permissions": ["activeTab", "scripting", "contextMenus", "sidePanel", "clipboardWrite"],
   "side_panel": {
     "default_path": "src/sidepanel/index.html"
   },
   "action": {
-    "default_title": "Open SnipSnapp"
+    "default_title": "Open SnipSnapp",
+    "default_icon": {
+      "16": "public/icon-16.png",
+      "48": "public/icon-48.png"
+    }
   },
   "commands": {
     "_execute_action": {},

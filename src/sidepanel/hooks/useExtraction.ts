@@ -81,10 +81,15 @@ export function useExtraction(options: ExtractionOptions) {
     ? applyOptions(state.markdown, state.title, state.url)
     : state.markdown
 
+  const clear = useCallback(() => {
+    setState({ markdown: '', title: '', url: '', loading: false })
+  }, [])
+
   return {
     ...state,
     markdown: processedMarkdown,
     extract,
+    clear,
     setResult: (markdown: string, title: string, url: string) => {
       setState({ markdown, title, url, loading: false })
     },

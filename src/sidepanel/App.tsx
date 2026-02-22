@@ -15,7 +15,7 @@ export default function App() {
     includeImages: true,
   })
 
-  const { markdown, loading, extract, setResult } = useExtraction(options)
+  const { markdown, loading, extract, clear, setResult } = useExtraction(options)
   const tokenInfo = useTokenCount(markdown)
 
   useEffect(() => {
@@ -46,7 +46,7 @@ export default function App() {
       />
       <TokenCounter tokenInfo={tokenInfo} />
       <MarkdownPreview markdown={markdown} />
-      <ActionBar markdown={markdown} />
+      <ActionBar markdown={markdown} onClear={clear} />
     </div>
   )
 }

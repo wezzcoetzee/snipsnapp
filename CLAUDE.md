@@ -18,7 +18,7 @@ After `bun run build`, load `dist/` as an unpacked extension at `chrome://extens
 
 ## Architecture
 
-ClipMD is a Chrome Extension (Manifest V3) that converts web pages to clean Markdown for pasting into LLMs.
+SnipSnapp is a Chrome Extension (Manifest V3) that converts web pages to clean Markdown for pasting into LLMs.
 
 **Three execution contexts communicate via `chrome.runtime` messaging:**
 

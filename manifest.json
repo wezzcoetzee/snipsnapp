@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "ClipMD — Markdown Clipper for AI",
+  "name": "SnipSnapp — Markdown Clipper for AI",
   "version": "1.0.0",
   "description": "Clip any webpage or element as clean Markdown, with live token counting for AI workflows.",
   "permissions": ["activeTab", "scripting", "contextMenus", "sidePanel", "clipboardWrite"],
@@ -8,7 +8,7 @@
     "default_path": "src/sidepanel/index.html"
   },
   "action": {
-    "default_title": "Open ClipMD"
+    "default_title": "Open SnipSnapp"
   },
   "commands": {
     "_execute_action": {},

@@ -35,7 +35,7 @@ export default function App() {
   return (
     <div className="flex flex-col h-screen bg-[var(--bg-primary)]">
       <div className="px-4 pt-4 pb-3 border-b border-[var(--border-subtle)]">
-        <h1 className="text-sm font-semibold tracking-wide text-[var(--text-secondary)] uppercase">ClipMD</h1>
+        <h1 className="text-sm font-semibold tracking-wide text-[var(--text-secondary)] uppercase">SnipSnapp</h1>
       </div>
 
       <div className="flex flex-col flex-1 min-h-0 px-4 pt-3 gap-3">

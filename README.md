@@ -1,4 +1,4 @@
-# ClipMD 🎯 — Markdown Clipper for AI
+# SnipSnapp 🎯 — Markdown Clipper for AI
 
 A Chrome Extension (Manifest V3) that extracts web content as clean Markdown, optimised for pasting into AI agents and LLMs.
 
@@ -31,7 +31,7 @@ _Coming soon_
 3. Open Chrome → `chrome://extensions`
 4. Enable "Developer mode"
 5. Click "Load unpacked" → select the `dist/` folder
-6. Click the ClipMD icon in your toolbar to open the side panel
+6. Click the SnipSnapp icon in your toolbar to open the side panel
 
 ## Keyboard Shortcuts
 

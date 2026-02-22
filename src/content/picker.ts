@@ -1,5 +1,5 @@
-const OVERLAY_ID = 'clipmd-picker-overlay'
-const HIGHLIGHT_ID = 'clipmd-picker-highlight'
+const OVERLAY_ID = 'snipsnapp-picker-overlay'
+const HIGHLIGHT_ID = 'snipsnapp-picker-highlight'
 
 let active = false
 let highlightEl: HTMLDivElement | null = null

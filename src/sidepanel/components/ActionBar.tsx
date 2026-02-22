@@ -1,11 +1,17 @@
+import { useState } from 'react'
+
 interface ActionBarProps {
   markdown: string
   onClear: () => void
 }
 
 export function ActionBar({ markdown, onClear }: ActionBarProps) {
+  const [copied, setCopied] = useState(false)
+
   const handleCopy = async () => {
     await navigator.clipboard.writeText(markdown)
+    setCopied(true)
+    setTimeout(() => setCopied(false), 1500)
   }
 
   const handleDownload = () => {
@@ -19,28 +25,38 @@ export function ActionBar({ markdown, onClear }: ActionBarProps) {
   }
 
   return (
-    <div className="flex gap-2">
+    <div className="glass-bar border-t border-[var(--border-subtle)] px-4 py-3 space-y-2">
       <button
         onClick={handleCopy}
         disabled={!markdown}
-        className="flex-1 px-3 py-2 bg-blue-600 hover:bg-blue-500 disabled:opacity-50 rounded-lg text-sm font-medium transition-colors"
+        className={`
+          w-full py-2.5 rounded-lg text-sm font-semibold transition-all duration-150
+          ${copied
+            ? 'bg-[var(--accent)] text-[var(--bg-primary)]'
+            : 'bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--bg-primary)]'
+          }
+          disabled:opacity-30 disabled:cursor-not-allowed
+        `}
       >
-        📋 Copy
+        {copied ? '✓ Copied!' : '📋 Copy Markdown'}
       </button>
-      <button
-        onClick={handleDownload}
-        disabled={!markdown}
-        className="flex-1 px-3 py-2 bg-gray-700 hover:bg-gray-600 disabled:opacity-50 rounded-lg text-sm font-medium transition-colors"
-      >
-        💾 Download .md
-      </button>
-      <button
-        onClick={onClear}
-        disabled={!markdown}
-        className="px-3 py-2 bg-gray-700 hover:bg-gray-600 disabled:opacity-50 rounded-lg text-sm font-medium transition-colors"
-      >
-        ✕ Clear
-      </button>
+
+      <div className="flex gap-2">
+        <button
+          onClick={handleDownload}
+          disabled={!markdown}
+          className="flex-1 py-1.5 rounded-md text-xs font-medium border border-[var(--border)] bg-[var(--bg-secondary)] text-[var(--text-secondary)] hover:bg-[var(--bg-tertiary)] disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+        >
+          💾 Download
+        </button>
+        <button
+          onClick={onClear}
+          disabled={!markdown}
+          className="flex-1 py-1.5 rounded-md text-xs font-medium border border-[var(--border)] bg-[var(--bg-secondary)] text-[var(--text-secondary)] hover:bg-[var(--bg-tertiary)] disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+        >
+          ✕ Clear
+        </button>
+      </div>
     </div>
   )
 }

@@ -33,19 +33,31 @@ export default function App() {
   }
 
   return (
-    <div className="flex flex-col h-screen p-4 gap-4">
-      <h1 className="text-lg font-bold">ClipMD 🎯</h1>
-      <ModeSelector onSelect={extract} loading={loading} />
-      <ToggleBar
-        includeFrontMatter={options.includeFrontMatter}
-        includeLinks={options.includeLinks}
-        includeImages={options.includeImages}
-        onToggleFrontMatter={toggle('includeFrontMatter')}
-        onToggleLinks={toggle('includeLinks')}
-        onToggleImages={toggle('includeImages')}
-      />
-      <TokenCounter tokenInfo={tokenInfo} />
-      <MarkdownPreview markdown={markdown} />
+    <div className="flex flex-col h-screen bg-[var(--bg-primary)]">
+      <div className="px-4 pt-4 pb-3 border-b border-[var(--border-subtle)]">
+        <h1 className="text-sm font-semibold tracking-wide text-[var(--text-secondary)] uppercase">ClipMD</h1>
+      </div>
+
+      <div className="flex flex-col flex-1 min-h-0 px-4 pt-3 gap-3">
+        <ModeSelector onSelect={extract} loading={loading} />
+
+        <div className="border-t border-[var(--border-subtle)]" />
+
+        <ToggleBar
+          includeFrontMatter={options.includeFrontMatter}
+          includeLinks={options.includeLinks}
+          includeImages={options.includeImages}
+          onToggleFrontMatter={toggle('includeFrontMatter')}
+          onToggleLinks={toggle('includeLinks')}
+          onToggleImages={toggle('includeImages')}
+        />
+
+        <div className="border-t border-[var(--border-subtle)]" />
+
+        <TokenCounter tokenInfo={tokenInfo} />
+        <MarkdownPreview markdown={markdown} />
+      </div>
+
       <ActionBar markdown={markdown} onClear={clear} />
     </div>
   )

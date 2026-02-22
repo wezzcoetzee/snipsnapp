@@ -82,6 +82,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
       type: 'EXTRACT_SELECTION',
       html: message.html,
     }).then((response) => {
+      chrome.runtime.sendMessage(response)
       sendResponse(response)
     })
     return true

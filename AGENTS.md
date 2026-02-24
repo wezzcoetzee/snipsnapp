@@ -129,7 +129,7 @@ src/
 
 ## Documentation
 
-- [Architecture](docs/ARCHITECTURE.md)
+- [Architecture](./ARCHITECTURE.md)
 - [Frontend](docs/FRONTEND.md)
 - [Design](docs/DESIGN.md)
 - [Product Sense](docs/PRODUCT_SENSE.md)

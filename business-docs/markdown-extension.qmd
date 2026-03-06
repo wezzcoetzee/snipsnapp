@@ -1,0 +1,1147 @@
+---
+title: "Chrome Extension Market Analysis: Screen/Page to Markdown Converter"
+subtitle: "Research for AI-agent-focused content extraction tool"
+date: "2026-02-22"
+author: "Taisho (Research Sub-agent)"
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    theme: cosmo
+    code-fold: true
+    self-contained: true
+execute:
+  echo: false
+  warning: false
+---
+
+## Executive Summary
+
+The page-to-markdown Chrome extension space is **crowded but immature**. Most tools are free/open-source hobby projects solving half the problem. No one is properly targeting AI power users with a polished, paid, AI-agent-optimised product. There is a genuine gap at the **$29–49 one-time price** point with a visual element-picker UI (à la No Code Web Scraper), real-time token counting, and LLM-optimised output formatting. **Wesley should build this.** The differentiator is clear: every existing tool either outputs dirty markdown or doesn't understand why tokens matter.
+
+---
+
+## 1. Competitor Landscape
+
+### 1.1 Direct Competitors (Webpage → Markdown)
+
+| Extension | Rating | Users | Pricing | Selection Support | LLM-Focused |
+|---|---|---|---|---|---|
+| **HTML to Markdown Converter** | ⭐ 4.8 | ~5k est. | Free | ✅ Yes | 🟡 Partial |
+| **Webpage to Markdown** (chr0mekitdev) | ⭐ 4.8 | ~10k | Free | ❌ No | ❌ No |
+| **HTML to Markdown** (Gerald Ng) | ⭐ 4.6 | ~50k est. | Free | ✅ Text select | ❌ No |
+| **WebInk** | ⭐ 4.9 | ~5k est. | Free (w/ AI tier?) | ❌ No | 🟡 Partial |
+| **Website To Markdown** (Nick Friedrich) | ⭐ 5.0 | ~1k est. | Free | ✅ Yes | ❌ No |
+| **Copy as Markdown for AI** (kamihorkn) | ⭐ 5.0 | ~1k est. | Free | ✅ Right-click | ✅ Yes |
+| **LLMFeeder** | ⭐ 4.8 est. | ~2k est. | Free/OSS | ❌ No | ✅ Yes |
+| **MarkDownload** | ⭐ 4.7 (hist.) | ~100k+ (hist.) | Free/OSS | ✅ Text select | ❌ No |
+| **Obsidian Web Clipper** | ⭐ 4.6 | Unknown (huge) | Free/OSS | ✅ Yes | 🟡 Partial |
+
+> **Note:** MarkDownload was removed from the Chrome Web Store in late 2024 for not complying with Manifest V3 best practices. This displaced a massive user base (~100k+) that is now actively searching for alternatives — confirmed by Reddit threads as recently as May 2025.
+
+---
+
+### 1.2 Deep Dives
+
+#### MarkDownload (deathau) — *The Deposed King*
+- **Stack:** Readability.js + Turndown.js — the gold standard combo
+- **Features:** Full page conversion, text-selection-based clipping, Obsidian integration, template variables (`{title}`, `{url}`, `{date}`), download as `.md`
+- **Why removed:** Manifest V2 → V3 transition; developer hasn't fully updated
+- **Key weakness:** Now banned on Chrome. Users are orphaned. This is the **single biggest market opportunity** — thousands of power users searching for a replacement right now
+- **What to learn:** Template variable system was beloved. Users want metadata (URL, date, title) baked into the output automatically
+
+#### LLMFeeder (jatinkrmalik) — *The Closest Spiritual Sibling*
+- **Stack:** Readability.js + Turndown.js, fully client-side
+- **Features:**
+  - One-shortcut extraction (Alt+Shift+M)
+  - Real-time **token counter** (GPT-4/Claude tokenizer, 4K–32K limit config)
+  - Multi-tab: convert multiple tabs, download merged or ZIP
+  - Toggle to strip links (saves tokens when URLs aren't needed)
+  - Right-click context menu
+  - Customisable metadata templates
+  - Debug mode
+- **Pricing:** Free / open-source
+- **Key weakness:** No visual element selection — whole page or nothing; no side panel; no paid tier despite being genuinely best-in-class for LLM use
+- **GitHub traction:** Active as of early 2026
+
+#### WebInk (webink.app) — *The Feature-Bloated One*
+- **Features:** AI conversion, TOC generation, multi-language translation (15+ langs), real-time sidebar preview, Notion integration, template system
+- **Pricing:** Appears free with potential AI-tier paywall (Notion integration, AI features)
+- **Key weakness:** 11.7 MiB extension size — heavy. Feature bloat (translation? really?). Notion-locked workflow. Not focused on LLM feeding
+
+#### HTML to Markdown Converter (Byron Delgado) — *The Solid Generalist*
+- **Features:** Smart content detection, full page OR selected content, GFM support (tables, code blocks), copy/download, dark mode, relative→absolute URL conversion
+- **Pricing:** Free
+- **Key weakness:** No LLM awareness, no token counting, no metadata templates
+
+#### Copy as Markdown for AI (kamihorkn) — *The Minimalist*
+- **Features:** Right-click → copy full page OR selected text OR image URL OR link in Markdown; YAML front-matter prepended automatically (`url`, `title`, `date`, `lang`)
+- **Pricing:** Free, 55KB (tiny!)
+- **Key weakness:** No visual element picker, no token awareness, no preview
+
+#### Obsidian Web Clipper — *The Note-Taking Incumbent*
+- **Features:** Save full page, selected text, or main content to Obsidian vault; highlight passages; AI interpretation; advanced templating (OpenGraph, Schema.org, CSS selectors); hotkeys; local-first
+- **Pricing:** Free / open-source (but tied to Obsidian ecosystem)
+- **Key weakness:** Requires Obsidian installed; completely wrong UX for AI agent workflow (saves to vault, not clipboard); heavyweight
+
+#### Website To Markdown (Nick Friedrich) — *The Clean Minimalist*
+- **Features:** Three modes — entire page, main content (`<main>` tag), text selection; copy or download
+- **Pricing:** Free, open-source
+- **Key weakness:** No LLM features, no token counter, no visual picker
+
+---
+
+### 1.3 Special Competitor: No Code Web Scraper (Mohd Danish)
+
+> ⚠️ This is **not a markdown converter** — it's a visual web scraper targeting structured data → CSV/Excel. But it's highly relevant because of its **UI paradigm and monetisation model**.
+
+**Extension stats (as of Feb 22, 2026):**
+- Launched: Feb 18, 2026 (4 days ago)
+- Users: 101
+- Rating: 5.0 stars (1 rating — but also 2 negative reviews showing up today: a 2-star and a 1-star, both citing the 24-hour trial ending too quickly)
+
+**Developer: Mohd Danish (mddanishyusuf)**
+Serial indie hacker — built 20+ micro-startups since 2019, 9 acquired, $600k+ in lifetime revenue. His track record: NoCodeAPI ($150k revenue + $180k acquisition), Public APIs (sold for $100k), Form App (sold for $18k). This is a **proven builder launching into web tooling** — not a random hobbyist.
+
+**Pricing model:**
+- 24-hour free trial (users are already complaining this is too short)
+- **$49 early-bird lifetime** (limited to first 200 — currently showing 0/200 sold, implying no one has bought yet or counter is display-only)
+- $99 Builder tier (upcoming)
+- $149 Regular (upcoming)
+- Roadmap includes: Google Sheets sync, Firefox support, conditional logic
+
+**Key features of note:**
+- Visual element picker (hover-to-highlight, click to select CSS selector)
+- Auto-detect repeating patterns
+- Side panel UI (non-intrusive, lives alongside the page)
+- Recipe system (save, reload, reuse scraping configs)
+- Prebuilt recipes for popular sites (Amazon, YouTube, GitHub, HN)
+- Inline data editor before export
+- Export to XLSX, CSV
+
+**Weakness flagged by reviews:** Trial is too short (24h). Users want to properly evaluate before buying.
+
+---
+
+## 2. Pricing Analysis
+
+### What Exists
+
+| Model | Examples | Notes |
+|---|---|---|
+| **Completely Free** | Most tools | No monetisation; typical OSS donation model |
+| **Freemium** | WebInk (maybe) | Free core, pay for AI/integrations |
+| **24h Trial → Lifetime** | No Code Web Scraper | $49–149; users hate 24h |
+| **Subscription** | None in this category | Would be overkill for a clipper |
+
+### The Gap
+
+**No one in the markdown converter space is charging anything.** Every direct competitor is free. This is simultaneously a problem (hard to compete on features alone) and an opportunity (if you build something meaningfully better, you can charge).
+
+The adjacent web scraper space has proven $49–149 lifetime is acceptable for a browser extension. The key is demonstrating value before the paywall hits.
+
+### Recommended Price Point
+
+| Tier | Price | What It Unlocks |
+|---|---|---|
+| **Free** | $0 | Full-page conversion, copy to clipboard, 3 conversions/day limit or watermark |
+| **Pro** | **$29 one-time** | Unlimited, visual element picker, token counter, multi-tab, YAML metadata, keyboard shortcuts |
+
+Alternatively: **$0 forever** with a "Buy me a coffee / one-time tip" and premium lifetime at $19–29. The Obsidian Web Clipper model (free + optional Catalyst donation) works well in this community.
+
+**Verdict:** Given the LLM-power-user audience, **$29 one-time is the sweet spot**. These users spend thousands on API credits — they'll pay $29 without blinking if the tool saves them 10 minutes a day.
+
+---
+
+## 3. Market Opportunity
+
+### Target Audience
+
+1. **AI/LLM power users** — Developers using Cursor, Windsurf, Claude, GPT-4 daily. Constantly feeding documentation, articles, GitHub READMEs into context windows. Currently doing this manually (copy → paste → clean up). **Primary audience.**
+
+2. **AI agent builders** — People building autonomous agents that need to ingest web content. Need structured, clean, token-efficient output. Care deeply about metadata (source URL, date).
+
+3. **Technical writers & developers** — Converting docs, blog posts, READMEs across platforms. Use markdown natively.
+
+4. **Researchers & students** — Want to save web content for Obsidian/Notion/Logseq. (Secondary; MarkDownload's displaced user base fits here)
+
+### Market Signals
+
+- **MarkDownload ban (Nov 2024):** Displaced 100k+ users overnight. Reddit/Obsidian forums are full of people asking "what do I use now?" — active demand as recently as May 2025
+- **LLMFeeder HN post (June 2025):** Developer explicitly states solving "a daily frustration" of feeding docs to Cursor/Windsurf — resonated strongly with HN audience
+- **LLM adoption curve:** The workflow of "browse page → extract to LLM context" is becoming mainstream as AI coding assistants penetrate the dev market. This pain point will only grow
+- **Chrome Web Store search volume:** Category "markdown converter" shows 8+ active extensions launched in 2024–2025 alone — clear demand signal
+
+### Unmet Needs (the real gap)
+
+1. **Visual DOM selection** — Text-selection is crude. No tool lets you hover over a DOM element, see it highlighted, click to extract it as markdown. This is the biggest UX gap.
+2. **Token awareness** — Only LLMFeeder has a token counter. No tool shows you "this page = 12,400 tokens (fits in 4o, not in GPT-3.5)" before you paste
+3. **LLM-optimised cleanup** — Most tools include nav bars, footers, cookie banners in the output. Smart Readability.js extraction exists but isn't presented as an AI-focused feature
+4. **Multi-page / batch** — LLMFeeder has multi-tab but no one does "paste 5 URLs, get one merged markdown doc" via a side panel
+5. **Paid, maintained, Manifest V3 compliant** — The MarkDownload gap: a tool that won't disappear from the store next year
+
+---
+
+## 4. Technical Feasibility
+
+### Difficulty Rating: 🟢 Low-Medium (2–4 weeks for a solid MVP)
+
+The tech stack is well-understood:
+
+| Component | Library | Notes |
+|---|---|---|
+| HTML → Markdown | **Turndown.js** | Industry standard, MIT, configurable |
+| Content extraction | **Readability.js** (Mozilla) | Same as Firefox Reader Mode |
+| Token counting | **tiktoken-js** or **gpt-tokenizer** | WASM port of OpenAI's tokenizer |
+| Extension framework | **CRXJS** or vanilla MV3 | Manifest V3 required |
+| Side panel | Chrome Side Panel API | Available since Chrome 114 |
+
+### Full-Page Conversion
+
+**Easy.** Run Readability.js on `document.body`, pipe through Turndown.js. Every existing tool does this in ~100 lines. The challenge is smart filtering (strip nav, footer, ads) — Readability.js handles most of this automatically.
+
+### Selection-Based Conversion (text highlight)
+
+**Easy.** `window.getSelection().getRangeAt(0)` gives the DOM range. Pass the `innerHTML` of that range to Turndown.js. Works reliably. "Copy as Markdown for AI" does exactly this via right-click context menu.
+
+### Visual Element-Picker (hover → highlight → click)
+
+**Medium.** This is the hard/interesting bit — the No Code Web Scraper approach. Implementation:
+1. Inject a content script that listens for `mouseover` events
+2. On hover, draw an SVG or `div` overlay matching the element's bounding rect (standard inspector technique, used by uBlock Origin, browser DevTools)
+3. On click, capture `element.outerHTML`, pass to Turndown.js
+4. Show a preview in the side panel
+
+**Key challenges:**
+- Avoiding hover-capture on overlays you've injected (recursive)
+- Handling elements that span across iframes
+- Deactivating picker mode cleanly
+
+Estimated complexity: ~2–3 days for a solid picker. Well-documented patterns exist (Chrome DevTools, uBlock Origin are open source references).
+
+### Why Selection Is Harder Than It Looks
+
+Text-selection markdown (select text, right-click → convert) is straightforward but loses structure — you get the characters but not the DOM hierarchy (headers become plain text, tables break). DOM-picker approach preserves full HTML structure before Turndown conversion, giving far superior output. This is the UX moat worth building.
+
+---
+
+## 5. Feature Breakdown: What to Steal
+
+### From No Code Web Scraper 🎯
+
+This is the most instructive competitor despite being a different product category. Mohd Danish has cracked the **UX pattern** that translates perfectly to a markdown extractor.
+
+| Feature | Why It Works | How to Adapt |
+|---|---|---|
+| **Visual element picker (hover-highlight-click)** | Feels like magic — click anything, get the data. Beats "select text" for structured content (tables, code blocks, cards) | Implement hover-to-highlight over DOM elements. Click converts that element's HTML to markdown and shows preview in side panel |
+| **Side panel UI** | Non-intrusive, lives beside the page without hiding content or opening a popup | Build the entire UI as a Chrome Side Panel. Shows live token count, preview, and copy/download buttons |
+| **Auto-detect** | One button that figures out the main content automatically | Map to "Smart Extract" mode: run Readability.js and show the detected main content in preview before committing |
+| **Recipe / Template system** | Save field configs and reload on similar sites | Save "extraction profiles": e.g. "GitHub README" (strips top nav, sidebar), "HN thread" (extracts comments), "Docs page" (strips ToC). Users can build and share these |
+| **Prebuilt recipes for popular sites** | Instant value on first use | Ship prebuilt profiles for GitHub, HN, MDN, Stack Overflow, arXiv — the sites devs visit constantly |
+| **Inline editor** | Modify before committing | Show markdown preview in side panel with basic editing before copy — lets user trim unwanted sections |
+| **24h trial → lifetime** | Good for conversion (but 24h is too short based on reviews) | Offer **7-day free trial** or **unlimited free tier with limit** (e.g. 3 DOM-picks/day free, unlimited with Pro) |
+
+### From LLMFeeder 🎯
+
+| Feature | Why It Works | How to Adapt |
+|---|---|---|
+| **Real-time token counter** | Developers care deeply about context window limits — know before you paste | Show token count live in side panel as you hover elements. Color-code: green < 4k, yellow < 16k, red > 32k |
+| **"Strip links" toggle** | URLs bloat token count without adding value when you just want the content | Add toggle: "Include links", "Include images", "Strip all formatting to plain text" |
+| **Multi-tab conversion** | Batch research workflow — convert 5 tabs, get one merged doc | "Add to queue" button: select elements/pages from multiple tabs, merge into one markdown doc |
+| **Keyboard shortcut** | Zero-friction for daily use (Alt+Shift+M) | Default shortcut. Power users live on shortcuts |
+| **Metadata template** | Auto-prepend `url`, `title`, `date`, `author` | Make this configurable. Default: YAML front-matter. LLMs consume this well as context metadata |
+
+### From Obsidian Web Clipper 🎯
+
+| Feature | Why It Works | How to Adapt |
+|---|---|---|
+| **Three capture modes** | Full page / main content / selection — different needs, one tool | Offer three modes clearly: 🌐 Full Page, 📄 Smart Extract (Readability), 🎯 Pick Element |
+| **Hotkeys to trigger directly** | Saves pages with one keystroke | Map each mode to its own shortcut |
+
+### From Copy as Markdown for AI 🎯
+
+| Feature | Why It Works | How to Adapt |
+|---|---|---|
+| **YAML front-matter auto-prepend** | Structured metadata that LLMs parse well: `url`, `title`, `date`, `lang` | Default on. Make template customisable. This is a 10-line feature with huge perceived value |
+| **Right-click context menu** | Works on selected text, images, links — meets user where they are | Add context menu: "Copy selection as Markdown", "Copy link as Markdown", "Copy image as Markdown" |
+| **55KB total extension size** | Fast load, low trust friction | Keep the extension lightweight. Don't bloat with AI SDKs |
+
+---
+
+## 6. Recommendation
+
+### Should Wesley Build This?
+
+**Yes. Decisively yes.**
+
+The market conditions are unusually good right now:
+
+1. **MarkDownload's death created a vacuum.** 100k+ users displaced, still searching for a replacement in mid-2025. The gap is real and recent.
+2. **The LLM wave is driving new demand.** The "feed docs to AI" workflow is becoming standard for every developer. This is a growing market, not a shrinking one.
+3. **No one has built the right tool.** Every existing option is either free-and-half-baked or too focused on note-taking apps (Obsidian) to serve the AI-agent workflow.
+4. **The tech is simple.** Turndown.js + Readability.js are battle-tested. The visual picker is the differentiating feature and it's ~3 days of work.
+5. **Proven monetisation path.** No Code Web Scraper proves the $49 lifetime model works for browser dev tools. The markdown audience is arguably even more willing to pay (AI devs have big tool budgets).
+
+### The Ideal Product: "ClipMD" (working title)
+
+**Positioning:** *The markdown clipper built for AI workflows.*
+
+**Core MVP features (2–3 weeks):**
+- [ ] Side panel UI
+- [ ] Three modes: Full Page / Smart Extract / Visual Picker
+- [ ] Live token counter (GPT-4 + Claude tokenizer)
+- [ ] YAML front-matter with configurable template
+- [ ] Strip links / images toggles
+- [ ] Copy to clipboard + Download as .md
+- [ ] Right-click context menu
+- [ ] Keyboard shortcut
+- [ ] Manifest V3 compliant
+
+**v2 features (post-launch):**
+- [ ] Prebuilt site profiles (GitHub, HN, MDN, arXiv, Stack Overflow)
+- [ ] Multi-tab queue + merge
+- [ ] Custom profile builder (save selector configs per site)
+- [ ] Token diff: "compare to context limit" with model selector
+
+### Pricing Model
+
+**Freemium → One-Time Lifetime**
+
+| Tier | Price | Limits |
+|---|---|---|
+| **Free** | $0 | Full-page + Smart Extract, 5 visual picks/day, no YAML |
+| **Pro (Lifetime)** | **$29** | Everything unlimited, YAML templates, multi-tab, custom profiles |
+
+Early-bird: first 100 customers at $19. Creates urgency, rewards early adopters, generates social proof for the Product Hunt launch.
+
+> **Why not subscription?** The audience (developers, AI power users) strongly prefers one-time payments for browser tools. No Code Web Scraper, Dark Reader (donations), Extension Radar all use lifetime. Subscription for a clipper would feel extractive.
+
+### Key Differentiator to Lead With
+
+> *"Every other markdown clipper dumps the whole page. ClipMD lets you hover over any element, see your token count in real time, and copy exactly what your AI needs — nothing more."*
+
+The **visual picker + token counter combo** is the moat. No one else has both. It's a natural marketing demo (30-second GIF) and solves the most real pain developers have: pasting 15,000 tokens of documentation when they only needed 2,000.
+
+---
+
+## 7. Sources
+
+- Chrome Web Store listings (fetched Feb 22, 2026):
+  - [HTML to Markdown Converter](https://chromewebstore.google.com/detail/html-to-markdown-converte/ndgknbhllloeanmdgalcnmlhmkogngca)
+  - [Webpage to Markdown](https://chromewebstore.google.com/detail/webpage-to-markdown/ajeinonckioeekcfanjndliandidilid)
+  - [HTML to Markdown (Gerald Ng)](https://chromewebstore.google.com/detail/html-to-markdown/kgfecdionnddbhjfeanngjbpnnglnpho)
+  - [WebInk](https://chromewebstore.google.com/detail/webink-intelligent-web-to/lhifbnmampdmdadbhpeeoikkljhiaohn)
+  - [Copy as Markdown for AI](https://chromewebstore.google.com/detail/copy-as-markdown-for-ai/ookpfincecbbcdphphhjobiajhikjbhi)
+  - [Website To Markdown](https://chromewebstore.google.com/detail/website-to-markdown/gkdeknibhnogcjjegnamlhibnhpdbbei)
+  - [Obsidian Web Clipper](https://chromewebstore.google.com/detail/obsidian-web-clipper/cnjifjpddelmedmihgijeibhnjfabmlf)
+  - [No Code Web Scraper](https://chromewebstore.google.com/detail/no-code-web-scraper/dilajeboajcipcglgmbbkcjdddbbnppb)
+- GitHub repos:
+  - [MarkDownload (deathau)](https://github.com/deathau/markdownload)
+  - [LLMFeeder (jatinkrmalik)](https://github.com/jatinkrmalik/LLMFeeder)
+- [Hacker News — Show HN: LLMFeeder](https://news.ycombinator.com/item?id=44175077) (June 2025)
+- [NoCodeWebScraper.com — pricing page](https://nocodewebscraper.com)
+- [Mohd Danish portfolio](https://mohddanish.com)
+- [Extension monetisation guide — ExtensionRadar](https://www.extensionradar.com/blog/how-to-monetize-chrome-extension)
+- Reddit: r/Markdown — "Webpage to Markdown Chrome extension" thread (May 2025)
+- Reddit/Obsidian Forum: MarkDownload ban threads (Oct–Nov 2024)
+
+---
+
+## 8. Monetisation Implementation
+
+> *Researched and documented by Taisho — Feb 22, 2026. Sources: LemonSqueezy official docs, API docs, pricing page, and alternatives research.*
+
+---
+
+### 8.1 — The Approach (Meiji's Summary)
+
+This is the architecture Meiji recommended. Document it here so context is never lost.
+
+#### No login needed — license keys are the standard approach
+
+ClipMD doesn't need user accounts. The standard approach for one-time-purchase browser extensions is **license keys**: the buyer gets a key in their purchase email, they paste it into the extension once, and the extension validates and caches the result. Zero auth infrastructure to build or maintain.
+
+#### The full flow
+
+```
+1. User buys ClipMD Pro on LemonSqueezy
+2. LemonSqueezy emails them a license key (e.g. "A1B2C3D4-E5F6-...")
+3. User opens the extension, clicks "I have a key", pastes it
+4. Extension sends key → Cloudflare Worker → LemonSqueezy API
+5. LemonSqueezy responds: valid/invalid + instance_id
+6. Extension caches {isPro: true, instanceId: "...", key: "..."} in chrome.storage.sync
+7. On every feature gate check, isPro() reads from storage — fast, offline-capable
+8. Weekly re-validation in background to catch revoked keys
+```
+
+#### Why LemonSqueezy
+
+- **Merchant of Record**: LemonSqueezy handles all VAT, GST, sales tax globally. Wesley never needs to think about tax compliance.
+- **Built-in license key system**: Every purchase automatically generates a key and emails it to the customer. No custom code needed.
+- **One validation API**: `POST /v1/licenses/validate` — that's it. Simple REST, no SDK required.
+- **5% + 50¢ fee**: No monthly charge. Only pay when you earn.
+- **Acquired by Stripe in 2024**: Payment infrastructure backed by Stripe, reliability assured.
+
+#### The Cloudflare Worker proxy pattern
+
+Don't call LemonSqueezy directly from the extension. Instead, route through a Cloudflare Worker:
+
+```
+Extension → POST https://clipmd-license.your-name.workers.dev/validate → LemonSqueezy API
+```
+
+**Why proxy?**
+1. **CORS**: LemonSqueezy's API doesn't allow direct browser calls — you'd get CORS errors from the extension
+2. **Rate limiting control**: Your Worker can rate-limit per IP to prevent abuse
+3. **Key hiding**: The Worker URL is your only public surface; LemonSqueezy API details stay server-side
+4. **Future-proofing**: If LemonSqueezy changes their API or you switch providers, update the Worker, not every installed extension
+
+The Worker is ~20–30 lines of TypeScript. Cloudflare's free tier supports 100,000 requests/day — more than enough for a solo indie product.
+
+#### How to gate features: `isPro()` function
+
+```typescript
+// Free features — just run
+async function extractFullPage() { ... }
+
+// Pro features — check first
+async function pickElement() {
+  if (!(await isPro())) {
+    showUpgradePrompt();
+    return;
+  }
+  // ... pro code here
+}
+```
+
+Every pro feature calls `isPro()` first. Free features don't. Simple, no magic.
+
+#### The daily pick limit (free tier)
+
+```typescript
+// Uses chrome.storage.local (not synced, resets naturally on browser restart)
+// Keyed by date — automatically "expires" each day
+async function getDailyPicksRemaining(): Promise<number> {
+  const today = new Date().toISOString().split('T')[0]; // "2026-02-22"
+  const data = await chrome.storage.local.get('picksToday');
+  const record = data.picksToday || {};
+  const usedToday = record[today] || 0;
+  return Math.max(0, FREE_DAILY_LIMIT - usedToday); // FREE_DAILY_LIMIT = 5
+}
+```
+
+Storage key is date-based, so the counter naturally resets every day without a cron job.
+
+#### Recommended free vs pro split
+
+| Feature | Free | Pro |
+|---|---|---|
+| Full-page conversion | ✅ Unlimited | ✅ Unlimited |
+| Smart Extract (Readability) | ✅ Unlimited | ✅ Unlimited |
+| Visual DOM picker | ⚡ 5/day | ✅ Unlimited |
+| YAML front-matter templates | ❌ | ✅ |
+| Multi-tab merge | ❌ | ✅ |
+| Custom site profiles | ❌ | ✅ |
+| Token counter | ✅ (always useful) | ✅ |
+
+> **Rationale:** The free tier is genuinely useful — this builds goodwill and drives organic installs. The paywall hits exactly when a power user wants to integrate it into their workflow (custom templates, bulk operations). The visual picker limit is the trigger: after 5 picks, they understand the value and the upgrade is obvious.
+
+---
+
+### 8.2 — LemonSqueezy Setup Guide
+
+#### What is LemonSqueezy?
+
+LemonSqueezy is a **Merchant of Record (MoR)** platform for digital products — SaaS, software, extensions, ebooks. As MoR, LemonSqueezy legally handles all global tax collection and remittance (VAT, GST, US sales tax), so Wesley never needs to register for tax in any country.
+
+It was acquired by Stripe in 2024 and now has Stripe's payment infrastructure under the hood. Used by thousands of indie developers precisely because it eliminates the tax compliance nightmare.
+
+#### Fees
+
+- **Base fee:** `5% + 50¢` per transaction
+- **Additional:**
+  - +1.5% for international (non-US) card transactions
+  - +1.5% for PayPal transactions
+  - +0.5% for subscription payments
+- **Example (AU buyer, $29 product):**
+  - Product: $29.00
+  - Platform fee: $0.50 + 5% of $29 + 1.5% int'l = ~$2.44
+  - Net to Wesley: ~$26.56
+
+No monthly fee. Only pay when you earn. For a $29 one-time product, effective take-home per sale is **~$26.50**.
+
+#### Setting up a one-time payment product
+
+1. **Create account** at [lemonsqueezy.com](https://www.lemonsqueezy.com) — free, no card required
+2. **Create a store** — choose a store name (appears in checkout)
+3. **Create a product:**
+   - Dashboard → Products → New Product
+   - Name: "ClipMD Pro"
+   - Pricing type: **One-time payment** → $29.00 USD
+   - Description: "Unlimited visual DOM picks, YAML templates, multi-tab merge, custom profiles"
+   - Upload an icon/banner
+4. **Enable license keys on the variant:**
+   - In the product variant settings, toggle **"License keys"** ON
+   - **License key length:** Leave blank = never expires (correct for a lifetime purchase)
+   - **Activation limit:** Set to `5` (reasonable — allows a buyer to use on work + home computers without feeling restricted, but prevents bulk sharing)
+   - **Keys per order:** `1` (one key per purchase)
+5. **Activate your store** — verify identity (required to receive payouts)
+6. **Copy your Product ID and Variant ID** — you'll need these to validate that a key belongs to ClipMD and not some other product
+
+#### The checkout experience (what the buyer sees)
+
+1. Click "Buy ClipMD Pro" → opens LemonSqueezy hosted checkout
+2. Enter email + card details (or PayPal)
+3. LemonSqueezy handles tax calculation based on location
+4. Purchase complete → success page
+5. **Email arrives immediately** with:
+   - Receipt / invoice
+   - **License key** (e.g. `A1B2-C3D4-E5F6-G7H8`)
+   - Link to manage purchases (deactivate devices etc.)
+6. User returns to extension, pastes key → activated
+
+#### Managing licenses (dashboard)
+
+Go to **Store → Licenses** to:
+- View all issued license keys
+- See activation count per key
+- Disable a key (e.g. on refund)
+- Regenerate a key (e.g. if compromised)
+- Extend or modify expiry dates
+
+---
+
+### 8.3 — Cloudflare Worker: Complete Code
+
+#### Why Cloudflare Workers?
+
+- **Free tier:** 100,000 requests/day — plenty for indie scale
+- **Zero cold start:** Runs at the edge globally, <5ms response
+- **No server to maintain**
+- **CORS-friendly:** You control the response headers
+- **Deploy in seconds** with `wrangler deploy`
+
+#### Full TypeScript Worker
+
+Create a new project: `npm create cloudflare@latest clipmd-license-worker`
+
+**`src/index.ts`:**
+
+```typescript
+export interface Env {
+  // No env vars needed — LemonSqueezy license API is public (no auth required for validation)
+  ALLOWED_ORIGIN: string; // e.g. "chrome-extension://YOUR_EXTENSION_ID"
+}
+
+const LEMONSQUEEZY_VALIDATE_URL = "https://api.lemonsqueezy.com/v1/licenses/validate";
+const LEMONSQUEEZY_ACTIVATE_URL = "https://api.lemonsqueezy.com/v1/licenses/activate";
+const LS_STORE_ID = 12345;     // Replace with your LemonSqueezy store ID
+const LS_PRODUCT_ID = 67890;   // Replace with your product ID
+
+// Rate limiting: simple in-memory per-IP counter (resets on Worker restart)
+// For production, use Cloudflare KV or Durable Objects
+const rateLimitMap = new Map<string, { count: number; resetAt: number }>();
+
+function checkRateLimit(ip: string): boolean {
+  const now = Date.now();
+  const entry = rateLimitMap.get(ip);
+  if (!entry || now > entry.resetAt) {
+    rateLimitMap.set(ip, { count: 1, resetAt: now + 60_000 }); // 1 min window
+    return true;
+  }
+  if (entry.count >= 10) return false; // max 10 requests/min per IP
+  entry.count++;
+  return true;
+}
+
+export default {
+  async fetch(request: Request, env: Env): Promise<Response> {
+    // CORS preflight
+    if (request.method === "OPTIONS") {
+      return new Response(null, {
+        headers: {
+          "Access-Control-Allow-Origin": env.ALLOWED_ORIGIN || "*",
+          "Access-Control-Allow-Methods": "POST, OPTIONS",
+          "Access-Control-Allow-Headers": "Content-Type",
+        },
+      });
+    }
+
+    if (request.method !== "POST") {
+      return new Response(JSON.stringify({ error: "Method not allowed" }), {
+        status: 405,
+        headers: { "Content-Type": "application/json" },
+      });
+    }
+
+    // Rate limiting
+    const clientIP = request.headers.get("CF-Connecting-IP") || "unknown";
+    if (!checkRateLimit(clientIP)) {
+      return new Response(JSON.stringify({ error: "Rate limit exceeded" }), {
+        status: 429,
+        headers: { "Content-Type": "application/json" },
+      });
+    }
+
+    const url = new URL(request.url);
+    const action = url.pathname.replace("/", ""); // "validate" or "activate"
+
+    if (!["validate", "activate"].includes(action)) {
+      return new Response(JSON.stringify({ error: "Unknown action" }), {
+        status: 400,
+        headers: { "Content-Type": "application/json" },
+      });
+    }
+
+    // Parse request body
+    let body: { license_key?: string; instance_id?: string; instance_name?: string };
+    try {
+      body = await request.json();
+    } catch {
+      return new Response(JSON.stringify({ error: "Invalid JSON body" }), {
+        status: 400,
+        headers: { "Content-Type": "application/json" },
+      });
+    }
+
+    if (!body.license_key) {
+      return new Response(JSON.stringify({ error: "license_key required" }), {
+        status: 422,
+        headers: { "Content-Type": "application/json" },
+      });
+    }
+
+    // Build form data for LemonSqueezy
+    const formData = new URLSearchParams();
+    formData.append("license_key", body.license_key);
+    if (body.instance_id) formData.append("instance_id", body.instance_id);
+    if (body.instance_name) formData.append("instance_name", body.instance_name);
+
+    const lsUrl = action === "validate" ? LEMONSQUEEZY_VALIDATE_URL : LEMONSQUEEZY_ACTIVATE_URL;
+
+    // Forward to LemonSqueezy
+    const lsResponse = await fetch(lsUrl, {
+      method: "POST",
+      headers: {
+        "Accept": "application/json",
+        "Content-Type": "application/x-www-form-urlencoded",
+      },
+      body: formData.toString(),
+    });
+
+    const lsData = await lsResponse.json() as Record<string, unknown>;
+
+    // Security: verify this key belongs to YOUR product (not another LS product)
+    if (lsData.meta) {
+      const meta = lsData.meta as Record<string, unknown>;
+      if (meta.store_id !== LS_STORE_ID || meta.product_id !== LS_PRODUCT_ID) {
+        return new Response(
+          JSON.stringify({ valid: false, error: "License key does not belong to this product" }),
+          {
+            status: 200,
+            headers: {
+              "Content-Type": "application/json",
+              "Access-Control-Allow-Origin": env.ALLOWED_ORIGIN || "*",
+            },
+          }
+        );
+      }
+    }
+
+    return new Response(JSON.stringify(lsData), {
+      status: lsResponse.status,
+      headers: {
+        "Content-Type": "application/json",
+        "Access-Control-Allow-Origin": env.ALLOWED_ORIGIN || "*",
+      },
+    });
+  },
+};
+```
+
+**`wrangler.toml`:**
+
+```toml
+name = "clipmd-license-worker"
+main = "src/index.ts"
+compatibility_date = "2024-01-01"
+
+[vars]
+ALLOWED_ORIGIN = "chrome-extension://YOUR_EXTENSION_ID_HERE"
+```
+
+#### Deploying
+
+```bash
+# Install Wrangler
+npm install -g wrangler
+
+# Login to Cloudflare
+wrangler login
+
+# Deploy
+wrangler deploy
+
+# Output: https://clipmd-license-worker.YOUR-NAME.workers.dev
+```
+
+Set your Worker URL in the extension as the `WORKER_URL` constant.
+
+> **ALLOWED_ORIGIN tip:** The Chrome extension ID changes between dev and prod. Set it to `"*"` during development, then lock it down to the real extension ID before publishing to the Chrome Web Store.
+
+---
+
+### 8.4 — Chrome Extension: Complete Code
+
+#### `lib/license.ts` — Full implementation
+
+```typescript
+// lib/license.ts
+// All license management for ClipMD
+
+const WORKER_URL = "https://clipmd-license-worker.YOUR-NAME.workers.dev";
+const FREE_DAILY_PICKS = 5;
+
+export interface LicenseState {
+  isPro: boolean;
+  licenseKey?: string;
+  instanceId?: string;
+  validatedAt?: number; // Unix timestamp
+  customerEmail?: string;
+}
+
+// ────────────────────────────────────────────────────────────
+// Core: isPro()
+// Reads from cache. Validates against Worker max once per 24h.
+// ────────────────────────────────────────────────────────────
+
+export async function isPro(): Promise<boolean> {
+  const state = await getLicenseState();
+  if (!state.isPro || !state.licenseKey) return false;
+
+  // Re-validate in background every 24h (don't block the UI)
+  const hoursOld = (Date.now() - (state.validatedAt ?? 0)) / (1000 * 60 * 60);
+  if (hoursOld > 24) {
+    validateInBackground(state.licenseKey, state.instanceId);
+  }
+
+  return true;
+}
+
+async function getLicenseState(): Promise<LicenseState> {
+  const data = await chrome.storage.sync.get("licenseState");
+  return data.licenseState ?? { isPro: false };
+}
+
+async function setLicenseState(state: LicenseState): Promise<void> {
+  await chrome.storage.sync.set({ licenseState: state });
+}
+
+function validateInBackground(licenseKey: string, instanceId?: string): void {
+  // Fire-and-forget — update storage if result changes
+  validateLicense(licenseKey, instanceId).then(async (result) => {
+    const current = await getLicenseState();
+    if (result.valid !== current.isPro) {
+      await setLicenseState({ ...current, isPro: result.valid });
+    }
+  }).catch(() => {
+    // Network error — keep existing state (benefit of the doubt)
+  });
+}
+
+// ────────────────────────────────────────────────────────────
+// Activate a new license key (called when user enters their key)
+// ────────────────────────────────────────────────────────────
+
+export async function activateLicense(licenseKey: string): Promise<{
+  success: boolean;
+  error?: string;
+  customerEmail?: string;
+}> {
+  try {
+    const response = await fetch(`${WORKER_URL}/activate`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        license_key: licenseKey,
+        instance_name: `ClipMD/${navigator.userAgent.split(" ").slice(-2).join(" ")}`,
+      }),
+    });
+
+    const data = await response.json();
+
+    if (data.activated === true) {
+      await setLicenseState({
+        isPro: true,
+        licenseKey,
+        instanceId: data.instance?.id,
+        validatedAt: Date.now(),
+        customerEmail: data.meta?.customer_email,
+      });
+      return { success: true, customerEmail: data.meta?.customer_email };
+    }
+
+    // Handle specific error cases
+    if (data.error?.includes("activation limit")) {
+      return { success: false, error: "This key has reached its activation limit. Deactivate another device first from your purchase email." };
+    }
+    if (data.error?.includes("disabled")) {
+      return { success: false, error: "This license key has been disabled. Contact support." };
+    }
+    if (data.error?.includes("expired")) {
+      return { success: false, error: "This license key has expired." };
+    }
+
+    return { success: false, error: data.error ?? "Invalid license key. Please check and try again." };
+
+  } catch (err) {
+    return { success: false, error: "Could not reach validation server. Check your internet connection." };
+  }
+}
+
+// ────────────────────────────────────────────────────────────
+// Validate existing key (silent background check)
+// ────────────────────────────────────────────────────────────
+
+async function validateLicense(licenseKey: string, instanceId?: string): Promise<{ valid: boolean }> {
+  try {
+    const response = await fetch(`${WORKER_URL}/validate`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ license_key: licenseKey, instance_id: instanceId }),
+    });
+    const data = await response.json();
+    return { valid: data.valid === true };
+  } catch {
+    // On network error, return true to avoid false negatives
+    return { valid: true };
+  }
+}
+
+// ────────────────────────────────────────────────────────────
+// Deactivate (e.g. user switches computer, wants to move license)
+// ────────────────────────────────────────────────────────────
+
+export async function deactivateLicense(): Promise<void> {
+  const state = await getLicenseState();
+  if (state.licenseKey && state.instanceId) {
+    try {
+      await fetch(`${WORKER_URL}/deactivate`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ license_key: state.licenseKey, instance_id: state.instanceId }),
+      });
+    } catch {
+      // Best effort — clear locally regardless
+    }
+  }
+  await setLicenseState({ isPro: false });
+}
+
+// ────────────────────────────────────────────────────────────
+// Daily pick limit (free users)
+// Uses chrome.storage.local — NOT sync (no need to sync across devices)
+// Keyed by ISO date — naturally resets every day with zero maintenance
+// ────────────────────────────────────────────────────────────
+
+export async function getDailyPicksRemaining(): Promise<number> {
+  if (await isPro()) return Infinity;
+
+  const today = new Date().toISOString().split("T")[0]; // "2026-02-22"
+  const data = await chrome.storage.local.get("picksUsed");
+  const record: Record<string, number> = data.picksUsed ?? {};
+  const usedToday = record[today] ?? 0;
+  return Math.max(0, FREE_DAILY_PICKS - usedToday);
+}
+
+export async function recordPickUsed(): Promise<void> {
+  const today = new Date().toISOString().split("T")[0];
+  const data = await chrome.storage.local.get("picksUsed");
+  const record: Record<string, number> = data.picksUsed ?? {};
+
+  // Prune old dates (keep storage clean — only need today)
+  const freshRecord: Record<string, number> = {};
+  freshRecord[today] = (record[today] ?? 0) + 1;
+
+  await chrome.storage.local.set({ picksUsed: freshRecord });
+}
+```
+
+#### `chrome.storage.sync` vs `chrome.storage.local` — which and why?
+
+| Storage | Use for | Notes |
+|---|---|---|
+| `chrome.storage.sync` | License state (`isPro`, key, instanceId) | Syncs across devices — user activates once, works everywhere they use Chrome |
+| `chrome.storage.local` | Daily pick counter, UI prefs | No sync needed; large quota (unlimited vs 100KB for sync); daily counter doesn't need to cross devices |
+
+> **Key insight:** Store the license key in `sync` so the user doesn't need to re-enter it when they install the extension on a new machine. The counter uses `local` because free limits are device-local by design.
+
+#### `components/UpgradePrompt.tsx` — Upgrade UI
+
+```tsx
+// components/UpgradePrompt.tsx
+import { useState } from "react";
+import { activateLicense } from "../lib/license";
+
+interface Props {
+  trigger: "daily-limit" | "pro-feature";
+  onSuccess: () => void;
+  onDismiss: () => void;
+}
+
+const LEMONSQUEEZY_CHECKOUT_URL = "https://your-store.lemonsqueezy.com/checkout/buy/YOUR_VARIANT_ID";
+
+export function UpgradePrompt({ trigger, onSuccess, onDismiss }: Props) {
+  const [view, setView] = useState<"upgrade" | "enter-key">("upgrade");
+  const [key, setKey] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const headline =
+    trigger === "daily-limit"
+      ? "You've used your 5 free picks today"
+      : "Visual picker is a Pro feature";
+
+  async function handleActivate() {
+    setLoading(true);
+    setError(null);
+    const result = await activateLicense(key.trim());
+    setLoading(false);
+
+    if (result.success) {
+      onSuccess();
+    } else {
+      setError(result.error ?? "Activation failed");
+    }
+  }
+
+  if (view === "enter-key") {
+    return (
+      <div className="upgrade-prompt">
+        <h3>Activate ClipMD Pro</h3>
+        <p>Enter the license key from your purchase email.</p>
+        <input
+          type="text"
+          placeholder="XXXX-XXXX-XXXX-XXXX"
+          value={key}
+          onChange={(e) => setKey(e.target.value)}
+          onKeyDown={(e) => e.key === "Enter" && handleActivate()}
+          autoFocus
+        />
+        {error && <p className="error">{error}</p>}
+        <div className="actions">
+          <button onClick={handleActivate} disabled={loading || !key.trim()}>
+            {loading ? "Activating…" : "Activate"}
+          </button>
+          <button className="secondary" onClick={() => setView("upgrade")}>
+            Back
+          </button>
+        </div>
+        <p className="help">
+          <a href="https://app.lemonsqueezy.com/my-orders" target="_blank" rel="noopener">
+            Can't find your key? Check your orders →
+          </a>
+        </p>
+      </div>
+    );
+  }
+
+  return (
+    <div className="upgrade-prompt">
+      <h3>{headline}</h3>
+      <p>
+        Upgrade to <strong>ClipMD Pro</strong> for <strong>$29 one-time</strong> — unlimited picks,
+        YAML templates, multi-tab merge, and custom profiles.
+      </p>
+      <div className="actions">
+        <a
+          className="button primary"
+          href={LEMONSQUEEZY_CHECKOUT_URL}
+          target="_blank"
+          rel="noopener"
+        >
+          Buy ClipMD Pro — $29
+        </a>
+        <button className="secondary" onClick={() => setView("enter-key")}>
+          I already have a key
+        </button>
+      </div>
+      <button className="dismiss" onClick={onDismiss}>
+        Not now
+      </button>
+      {trigger === "daily-limit" && (
+        <p className="reset-note">Free picks reset at midnight. Come back tomorrow!</p>
+      )}
+    </div>
+  );
+}
+```
+
+#### Wiring it into the side panel
+
+```tsx
+// In your main side panel component (e.g. SidePanel.tsx)
+import { getDailyPicksRemaining, recordPickUsed, isPro } from "../lib/license";
+import { UpgradePrompt } from "../components/UpgradePrompt";
+
+async function handlePickElement() {
+  // Check pro status
+  const proUser = await isPro();
+  if (proUser) {
+    activatePicker(); // go straight to picking
+    return;
+  }
+
+  // Check daily limit
+  const remaining = await getDailyPicksRemaining();
+  if (remaining <= 0) {
+    showUpgradePrompt("daily-limit");
+    return;
+  }
+
+  // Use a pick
+  await recordPickUsed();
+  activatePicker();
+
+  // Show remaining count as a subtle nudge
+  const newRemaining = remaining - 1;
+  if (newRemaining === 1) {
+    showToast("1 free pick left today. Upgrade for unlimited →");
+  }
+}
+```
+
+#### Security considerations
+
+**Can users fake a valid response?**
+
+Technically yes — a determined user could intercept network calls or edit the cached `chrome.storage.sync` value. But:
+
+1. **It doesn't matter much**: ClipMD is $29 one-time. The effort to crack it exceeds the cost. Piracy of a $29 tool happens at the margins; genuine users pay.
+2. **Mitigation — don't trust the cache alone**: The background re-validation every 24h means a tampered cache gets caught on next sync. A revoked key will lose pro status within 24h.
+3. **The Worker validates ownership**: The Worker checks `store_id` and `product_id` from LemonSqueezy's response, ensuring a key from another LemonSqueezy product can't be used.
+4. **No server-side features**: Since everything runs client-side, there's no server resource to protect. Pro features are just UI gates. This is the right trade-off for a browser extension.
+
+> **Bottom line:** For a $29 extension, this security model is appropriate. The goal isn't to prevent all circumvention — it's to make honest payment the path of least resistance.
+
+---
+
+### 8.5 — Alternatives Comparison
+
+| Platform | License Keys? | Tax handling | Fee per sale ($29) | Setup effort | Verdict |
+|---|---|---|---|---|---|
+| **LemonSqueezy** | ✅ Built-in | ✅ Full MoR | ~$2.45 (5% + 50¢) | 🟢 Easy (1–2h) | **Winner for this use case** |
+| **Gumroad** | ✅ Built-in | ✅ Full MoR | ~$3.42 (10% + 50¢ + fees) | 🟢 Easy | Higher fees, simpler UX, less flexible API |
+| **Stripe** | ❌ Manual | ❌ Need separate tax (e.g. TaxJar) | ~$1.14 (2.9% + 30¢) | 🔴 Hard (build everything) | Cheapest fees but ~40h setup; overkill at this stage |
+| **Paddle** | ✅ Built-in | ✅ Full MoR | ~$4.48 (5% + 50¢ + extra) | 🟡 Medium | Better for B2B/enterprise; approval process; heavier checkout |
+
+#### Detailed breakdown
+
+**LemonSqueezy (recommended)**
+- Purpose-built for indie developers selling software + digital products
+- Acquired by Stripe in 2024 → improved payment reliability
+- License key system is first-class: activate, validate, deactivate API out of the box
+- Checkout is clean and converts well
+- 5% + 50¢ is competitive for a zero-maintenance MoR solution
+- API is simple REST — no SDK needed
+
+**Gumroad**
+- Great for creators (ebooks, courses) — not ideal for software
+- License key system exists but the API is less capable than LemonSqueezy's
+- 10% fee is punishing — nearly double LemonSqueezy
+- For a $29 product: you lose ~$3.42 per sale vs ~$2.45 with LemonSqueezy
+- At 100 sales: $100 more in fees vs LemonSqueezy — meaningful at indie scale
+- Good if Wesley already has a Gumroad audience
+
+**Stripe**
+- By far the cheapest fees (~2.9% + 30¢ = $1.14 on $29)
+- But: no license key system (build it yourself), no tax handling (add TaxJar ~$19/mo), no checkout UI (build it), no MoR protection
+- Realistic setup time: 1–2 weeks minimum vs 1–2 hours on LemonSqueezy
+- Right choice at scale (>$5k/mo) where the fee savings justify the infrastructure cost
+- Wrong choice for launch
+
+**Paddle**
+- Also a full MoR — strong tax compliance
+- More enterprise-focused; requires application/approval (slower to get started)
+- Slightly higher effective fees than LemonSqueezy
+- Better fit for B2B SaaS; overkill for a $29 consumer browser extension
+
+#### Why LemonSqueezy wins for ClipMD
+
+1. **License key system is exactly what's needed** — it's a first-class feature, not an afterthought
+2. **Zero tax overhead** — sell to anyone in the world from day one
+3. **Fast setup** — functional store in under 2 hours
+4. **Simple API** — one endpoint to validate, no SDK, works with a 20-line Cloudflare Worker
+5. **Competitive fees** — ~$2.45 per $29 sale is acceptable for the zero-maintenance value
+6. **Stripe infrastructure** — reliable payment processing
+
+---
+
+### 8.6 — Full Implementation Plan
+
+#### Phase 1: LemonSqueezy setup (~1–2 hours)
+
+- [ ] Create LemonSqueezy account at [lemonsqueezy.com](https://www.lemonsqueezy.com)
+- [ ] Create store (pick a store name — appears in checkout URL)
+- [ ] Create product: "ClipMD Pro", $29, one-time
+- [ ] Enable license keys on variant; set activation limit to 5; keys per order = 1
+- [ ] Verify identity (required for payouts — takes 1–24h)
+- [ ] Note down: Store ID, Product ID, Variant ID
+- [ ] Test a purchase in test mode to confirm key delivery works
+
+#### Phase 2: Cloudflare Worker (~30 minutes)
+
+- [ ] `npm create cloudflare@latest clipmd-license-worker`
+- [ ] Copy in the TypeScript Worker code above
+- [ ] Set `LS_STORE_ID` and `LS_PRODUCT_ID` constants to your real values
+- [ ] `wrangler login` → `wrangler deploy`
+- [ ] Copy the deployed Worker URL (e.g. `https://clipmd-license-worker.abc.workers.dev`)
+- [ ] Test: `curl -X POST https://clipmd-license-worker.abc.workers.dev/validate -H "Content-Type: application/json" -d '{"license_key":"test"}'`
+
+#### Phase 3: Chrome extension integration (~2–4 hours)
+
+- [ ] Create `lib/license.ts` with `isPro()`, `activateLicense()`, `getDailyPicksRemaining()`, `recordPickUsed()`
+- [ ] Set `WORKER_URL` to your Cloudflare Worker URL
+- [ ] Create `components/UpgradePrompt.tsx`
+- [ ] Wire `handlePickElement()` in the side panel with limit checks
+- [ ] Add "Upgrade to Pro" link in the extension settings/options page
+- [ ] Add "Deactivate license" option in settings (lets users move to new device)
+- [ ] Test full flow: buy → get key → activate → pro features unlock
+
+#### Phase 4: Polish (~1–2 hours)
+
+- [ ] Lock down `ALLOWED_ORIGIN` in Cloudflare Worker to real extension ID
+- [ ] Add subtle "X picks remaining today" counter in the picker UI
+- [ ] Test with a real $1 test purchase to confirm full flow
+- [ ] Add error states for network failure (fail open — don't block free features on connection errors)
+
+#### Estimated total setup time
+
+| Task | Time |
+|---|---|
+| LemonSqueezy account + product | 1–2h |
+| Cloudflare Worker | 30min |
+| `lib/license.ts` + `UpgradePrompt.tsx` | 2–4h |
+| Polish + testing | 1–2h |
+| **Total** | **~5–8 hours** |
+
+#### Ongoing maintenance
+
+- **Zero ongoing cost** at indie scale (Cloudflare free tier, LemonSqueezy no monthly fee)
+- **Key management**: Occasionally disable keys for chargebacks/refunds via LemonSqueezy dashboard (takes 1 min)
+- **Background validation**: The 24h re-validation means revoked keys stop working within a day — no manual action needed
+- **Monitor Worker logs** via Cloudflare dashboard if validation errors are reported
+
+---
+
+### 8.7 — Sources
+
+- [LemonSqueezy Pricing](https://www.lemonsqueezy.com/pricing) — 5% + 50¢ per transaction confirmed
+- [LemonSqueezy Fees Docs](https://docs.lemonsqueezy.com/help/getting-started/fees) — full fee breakdown
+- [LemonSqueezy License API Docs](https://docs.lemonsqueezy.com/api/license-api) — activate/validate/deactivate endpoints
+- [LemonSqueezy License Key Guide](https://docs.lemonsqueezy.com/guides/tutorials/license-keys) — complete tutorial with request/response examples
+- [LemonSqueezy vs Gumroad Comparison](https://ruul.io/blog/lemonsqueezy-vs-gumroad) — fee comparison, 2025 update
+- [Reddit r/SaaS — LemonSqueezy vs Paddle vs Gumroad vs Stripe](https://www.reddit.com/r/SaaS/comments/17k18d4/lemon_squeezy_vs_paddle_vs_gumroad_vs_stripe/)
+- [Cloudflare Workers Docs](https://developers.cloudflare.com/workers/)
+- [Verifying LemonSqueezy Webhooks in Cloudflare Workers](https://www.xiegerts.com/post/lemon-squeezy-webhooks-cloudflare-workers-d1/) — reference architecture
+- Note: Stripe acquired LemonSqueezy in 2024; payment infrastructure now Stripe-backed

@@ -3,6 +3,7 @@ const HIGHLIGHT_ID = 'snipsnapp-picker-highlight'
 
 let active = false
 let highlightEl: HTMLDivElement | null = null
+let previousCursor = ''
 
 function createHighlight(): HTMLDivElement {
   const el = document.createElement('div')
@@ -61,13 +62,14 @@ function deactivate() {
   document.removeEventListener('keydown', handleKeyDown, true)
   highlightEl?.remove()
   highlightEl = null
-  document.body.style.cursor = ''
+  document.body.style.cursor = previousCursor
 }
 
 export function activatePicker() {
   if (active) return
   active = true
   highlightEl = createHighlight()
+  previousCursor = document.body.style.cursor
   document.body.style.cursor = 'crosshair'
   document.addEventListener('mouseover', handleMouseOver, true)
   document.addEventListener('click', handleClick, true)

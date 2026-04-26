@@ -49,5 +49,4 @@ chrome.runtime.onMessage.addListener((message: Message, _sender, sendResponse) =
       break
     }
   }
-  return true
 })

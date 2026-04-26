@@ -15,7 +15,7 @@ export default function App() {
     includeImages: true,
   })
 
-  const { markdown, loading, extract, clear, setResult } = useExtraction(options)
+  const { markdown, loading, error, extract, clear, setResult } = useExtraction(options)
   const tokenInfo = useTokenCount(markdown)
 
   useEffect(() => {
@@ -58,6 +58,11 @@ export default function App() {
         <div className="border-t border-[var(--border-subtle)]" />
 
         <TokenCounter tokenInfo={tokenInfo} />
+        {error && (
+          <div className="text-xs text-red-400 px-2 py-1.5 rounded border border-red-400/30 bg-red-400/5">
+            {error}
+          </div>
+        )}
         <MarkdownPreview markdown={markdown} />
       </div>
 

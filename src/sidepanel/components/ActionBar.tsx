@@ -7,11 +7,17 @@ interface ActionBarProps {
 
 export function ActionBar({ markdown, onClear }: ActionBarProps) {
   const [copied, setCopied] = useState(false)
+  const [failed, setFailed] = useState(false)
 
   const handleCopy = async () => {
-    await navigator.clipboard.writeText(markdown)
-    setCopied(true)
-    setTimeout(() => setCopied(false), 1500)
+    try {
+      await navigator.clipboard.writeText(markdown)
+      setCopied(true)
+      setTimeout(() => setCopied(false), 1500)
+    } catch {
+      setFailed(true)
+      setTimeout(() => setFailed(false), 1500)
+    }
   }
 
   const handleDownload = () => {
@@ -38,7 +44,7 @@ export function ActionBar({ markdown, onClear }: ActionBarProps) {
           disabled:opacity-30 disabled:cursor-not-allowed
         `}
       >
-        {copied ? '✓ Copied!' : '📋 Copy Markdown'}
+        {failed ? '✕ Copy failed' : copied ? '✓ Copied!' : '📋 Copy Markdown'}
       </button>
 
       <div className="flex gap-2">

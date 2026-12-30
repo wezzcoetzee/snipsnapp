@@ -126,17 +126,3 @@ src/
 │   └── metadata.ts
 └── types/index.ts
 ```
-
-## Documentation
-
-- [Architecture](./ARCHITECTURE.md)
-- [Frontend](docs/FRONTEND.md)
-- [Design](docs/DESIGN.md)
-- [Product Sense](docs/PRODUCT_SENSE.md)
-- [Security](docs/SECURITY.md)
-- [Reliability](docs/RELIABILITY.md)
-- [Quality Score](docs/QUALITY_SCORE.md)
-- [Plans](docs/PLANS.md)
-- [Product Specs](docs/product-specs/index.md)
-- [Design Docs](docs/design-docs/index.md)
-- [Tech Debt](docs/exec-plans/tech-debt-tracker.md)

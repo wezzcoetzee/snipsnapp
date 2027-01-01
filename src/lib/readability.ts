@@ -13,7 +13,7 @@ export function extractReadableContent(doc: Document): ReadabilityResult | null 
   if (!article) return null
 
   return {
-    title: article.title,
-    content: article.content,
+    title: article.title ?? "",
+    content: article.content ?? "",
   }
 }
